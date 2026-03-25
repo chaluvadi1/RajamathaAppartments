@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajamatha Devi Towers — Maintenance</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --surface: #111113;
+    --surface2: #18181c;
+    --border: #232328;
+    --border2: #2e2e36;
+    --accent: #c9a84c;
+    --accent2: #e8c97a;
+    --accent-dim: rgba(201,168,76,0.12);
+    --accent-dim2: rgba(201,168,76,0.06);
+    --text: #e8e6e0;
+    --text2: #8a8880;
+    --text3: #555450;
+    --green: #4caf7a;
+    --green-dim: rgba(76,175,122,0.12);
+    --red: #c44f4f;
+    --red-dim: rgba(196,79,79,0.12);
+    --blue: #5b8fd4;
+    --blue-dim: rgba(91,143,212,0.12);
+    --radius: 6px;
+    --mono: 'DM Mono', monospace;
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'Instrument Sans', sans-serif;
+  }
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: var(–sans);
+min-height: 100vh;
+font-size: 14px;
+line-height: 1.5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(–bg); }
+::-webkit-scrollbar-thumb { background: var(–border2); border-radius: 2px; }
+
+/* HEADER */
+.header {
+border-bottom: 1px solid var(–border);
+padding: 24px 32px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: sticky;
+top: 0;
+background: rgba(10,10,11,0.95);
+backdrop-filter: blur(12px);
+z-index: 100;
+}
+
+.header-left h1 {
+font-family: var(–serif);
+font-size: 22px;
+font-weight: 400;
+letter-spacing: 0.02em;
+color: var(–text);
+}
+
+.header-left h1 span {
+color: var(–accent);
+}
+
+.header-left p {
+font-size: 11px;
+color: var(–text3);
+font-family: var(–mono);
+letter-spacing: 0.08em;
+text-transform: uppercase;
+margin-top: 2px;
+}
+
+.header-right {
+display: flex;
+gap: 10px;
+align-items: center;
+}
+
+.month-selector {
+display: flex;
+align-items: center;
+gap: 8px;
+background: var(–surface2);
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 6px 12px;
+font-family: var(–mono);
+font-size: 12px;
+color: var(–text);
+}
+
+.month-selector select {
+background: transparent;
+border: none;
+color: var(–text);
+font-family: var(–mono);
+font-size: 12px;
+cursor: pointer;
+outline: none;
+}
+
+.month-selector select option { background: var(–surface2); }
+
+.btn {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 8px 16px;
+border-radius: var(–radius);
+font-family: var(–sans);
+font-size: 12px;
+font-weight: 500;
+cursor: pointer;
+border: 1px solid transparent;
+transition: all 0.15s ease;
+letter-spacing: 0.02em;
+white-space: nowrap;
+}
+
+.btn-gold {
+background: var(–accent);
+color: #0a0a0b;
+border-color: var(–accent);
+}
+.btn-gold:hover { background: var(–accent2); }
+
+.btn-ghost {
+background: transparent;
+color: var(–text2);
+border-color: var(–border);
+}
+.btn-ghost:hover { border-color: var(–border2); color: var(–text); background: var(–surface2); }
+
+.btn-danger {
+background: var(–red-dim);
+color: var(–red);
+border-color: rgba(196,79,79,0.2);
+}
+.btn-danger:hover { background: rgba(196,79,79,0.2); }
+
+/* SUMMARY CARDS */
+.summary-bar {
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 1px;
+border-bottom: 1px solid var(–border);
+background: var(–border);
+}
+
+.summary-card {
+background: var(–surface);
+padding: 20px 24px;
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+
+.summary-card .label {
+font-family: var(–mono);
+font-size: 10px;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–text3);
+}
+
+.summary-card .value {
+font-family: var(–serif);
+font-size: 28px;
+font-weight: 300;
+letter-spacing: -0.01em;
+}
+
+.summary-card .sub {
+font-size: 11px;
+color: var(–text3);
+font-family: var(–mono);
+}
+
+.value-gold { color: var(–accent); }
+.value-green { color: var(–green); }
+.value-red { color: var(–red); }
+.value-blue { color: var(–blue); }
+
+/* TABS */
+.tabs {
+display: flex;
+gap: 0;
+border-bottom: 1px solid var(–border);
+padding: 0 32px;
+background: var(–surface);
+}
+
+.tab {
+padding: 14px 20px;
+font-size: 12px;
+font-weight: 500;
+letter-spacing: 0.04em;
+color: var(–text3);
+cursor: pointer;
+border-bottom: 2px solid transparent;
+transition: all 0.15s;
+text-transform: uppercase;
+font-family: var(–mono);
+}
+
+.tab:hover { color: var(–text2); }
+.tab.active { color: var(–accent); border-bottom-color: var(–accent); }
+
+/* MAIN CONTENT */
+.main {
+padding: 28px 32px;
+max-width: 1400px;
+}
+
+/* FLOOR SECTION */
+.floor-section {
+margin-bottom: 28px;
+}
+
+.floor-header {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 12px;
+}
+
+.floor-label {
+font-family: var(–mono);
+font-size: 10px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–accent);
+background: var(–accent-dim);
+border: 1px solid rgba(201,168,76,0.15);
+padding: 4px 10px;
+border-radius: 3px;
+min-width: 90px;
+text-align: center;
+}
+
+.floor-line {
+flex: 1;
+height: 1px;
+background: var(–border);
+}
+
+.floor-stats {
+font-family: var(–mono);
+font-size: 10px;
+color: var(–text3);
+letter-spacing: 0.04em;
+}
+
+/* APARTMENT GRID */
+.apt-grid {
+display: grid;
+grid-template-columns: repeat(6, 1fr);
+gap: 8px;
+}
+
+.apt-card {
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 14px;
+cursor: pointer;
+transition: all 0.15s ease;
+position: relative;
+overflow: hidden;
+}
+
+.apt-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 2px;
+background: var(–border2);
+transition: background 0.15s;
+}
+
+.apt-card.paid::before { background: var(–green); }
+.apt-card.unpaid::before { background: var(–red); }
+.apt-card.partial::before { background: var(–accent); }
+
+.apt-card:hover {
+border-color: var(–border2);
+background: var(–surface2);
+transform: translateY(-1px);
+}
+
+.apt-card.paid { border-color: rgba(76,175,122,0.2); }
+.apt-card.unpaid { border-color: rgba(196,79,79,0.15); }
+
+.apt-id {
+font-family: var(–mono);
+font-size: 16px;
+font-weight: 500;
+color: var(–text);
+letter-spacing: 0.02em;
+}
+
+.apt-amount {
+font-family: var(–mono);
+font-size: 13px;
+margin-top: 8px;
+color: var(–text2);
+}
+
+.apt-amount.paid { color: var(–green); }
+.apt-amount.unpaid { color: var(–red); }
+
+.apt-meta {
+margin-top: 6px;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.apt-date {
+font-size: 10px;
+color: var(–text3);
+font-family: var(–mono);
+}
+
+.apt-mode {
+font-size: 9px;
+padding: 2px 6px;
+border-radius: 2px;
+font-family: var(–mono);
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+
+.mode-cash { background: var(–accent-dim); color: var(–accent); }
+.mode-online { background: var(–blue-dim); color: var(–blue); }
+.mode-unpaid { background: var(–red-dim); color: var(–red); }
+
+/* MODAL */
+.modal-overlay {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.75);
+backdrop-filter: blur(4px);
+z-index: 200;
+align-items: center;
+justify-content: center;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+background: var(–surface);
+border: 1px solid var(–border2);
+border-radius: 10px;
+padding: 28px;
+width: 420px;
+max-width: 95vw;
+box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+}
+
+.modal-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 24px;
+}
+
+.modal-title {
+font-family: var(–serif);
+font-size: 20px;
+font-weight: 400;
+}
+
+.modal-title span {
+color: var(–accent);
+font-size: 14px;
+font-family: var(–mono);
+margin-left: 8px;
+font-weight: 400;
+}
+
+.modal-close {
+width: 28px; height: 28px;
+display: flex; align-items: center; justify-content: center;
+border-radius: 4px;
+background: transparent;
+border: 1px solid var(–border);
+color: var(–text3);
+cursor: pointer;
+font-size: 16px;
+transition: all 0.15s;
+}
+
+.modal-close:hover { background: var(–surface2); color: var(–text); }
+
+/* FORM */
+.form-group {
+margin-bottom: 16px;
+}
+
+.form-label {
+display: block;
+font-size: 10px;
+font-family: var(–mono);
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–text3);
+margin-bottom: 6px;
+}
+
+.form-input, .form-select {
+width: 100%;
+background: var(–surface2);
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 10px 12px;
+color: var(–text);
+font-family: var(–sans);
+font-size: 13px;
+outline: none;
+transition: border-color 0.15s;
+}
+
+.form-input:focus, .form-select:focus { border-color: var(–accent); }
+.form-select option { background: var(–surface2); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.modal-footer {
+display: flex;
+gap: 8px;
+justify-content: flex-end;
+margin-top: 24px;
+padding-top: 20px;
+border-top: 1px solid var(–border);
+}
+
+/* EXPENSES TAB */
+.expenses-container { max-width: 700px; }
+
+.expense-list {
+display: flex;
+flex-direction: column;
+gap: 6px;
+margin-top: 16px;
+}
+
+.expense-item {
+display: flex;
+align-items: center;
+gap: 12px;
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 14px 16px;
+transition: all 0.15s;
+}
+
+.expense-item:hover { border-color: var(–border2); }
+
+.expense-icon {
+width: 32px; height: 32px;
+background: var(–red-dim);
+border-radius: 4px;
+display: flex; align-items: center; justify-content: center;
+font-size: 14px;
+flex-shrink: 0;
+}
+
+.expense-info { flex: 1; }
+.expense-desc {
+font-size: 13px;
+color: var(–text);
+font-weight: 500;
+}
+
+.expense-meta {
+font-size: 11px;
+color: var(–text3);
+font-family: var(–mono);
+margin-top: 2px;
+}
+
+.expense-amount {
+font-family: var(–mono);
+font-size: 14px;
+color: var(–red);
+font-weight: 500;
+}
+
+.expense-delete {
+width: 28px; height: 28px;
+display: flex; align-items: center; justify-content: center;
+border-radius: 4px;
+background: transparent;
+border: 1px solid transparent;
+color: var(–text3);
+cursor: pointer;
+font-size: 14px;
+transition: all 0.15s;
+}
+
+.expense-delete:hover { background: var(–red-dim); color: var(–red); border-color: rgba(196,79,79,0.2); }
+
+/* SETTINGS */
+.settings-section { max-width: 500px; }
+.settings-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 16px 0;
+border-bottom: 1px solid var(–border);
+}
+.settings-label { font-size: 13px; color: var(–text); font-weight: 500; }
+.settings-sub { font-size: 11px; color: var(–text3); margin-top: 2px; }
+
+/* SECTION TITLE */
+.section-title {
+font-family: var(–mono);
+font-size: 10px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–text3);
+margin-bottom: 16px;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.section-title::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: var(–border);
+}
+
+/* STATUS BADGE */
+.status-pill {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+padding: 3px 8px;
+border-radius: 100px;
+font-size: 10px;
+font-family: var(–mono);
+letter-spacing: 0.06em;
+}
+.status-pill.paid { background: var(–green-dim); color: var(–green); }
+.status-pill.unpaid { background: var(–red-dim); color: var(–red); }
+
+/* EMPTY STATE */
+.empty {
+text-align: center;
+padding: 48px 24px;
+color: var(–text3);
+font-family: var(–mono);
+font-size: 12px;
+letter-spacing: 0.06em;
+}
+
+.notification {
+position: fixed;
+bottom: 24px;
+right: 24px;
+background: var(–surface2);
+border: 1px solid var(–border2);
+border-radius: var(–radius);
+padding: 12px 16px;
+font-size: 13px;
+display: flex;
+align-items: center;
+gap: 8px;
+z-index: 999;
+transform: translateY(80px);
+opacity: 0;
+transition: all 0.3s ease;
+box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.notification.show { transform: translateY(0); opacity: 1; }
+.notification.success { border-color: rgba(76,175,122,0.3); }
+.notification.success .notif-dot { color: var(–green); }
+
+.content-area { display: none; }
+.content-area.active { display: block; }
+
+@media (max-width: 900px) {
+.apt-grid { grid-template-columns: repeat(3, 1fr); }
+.summary-bar { grid-template-columns: repeat(3, 1fr); }
+.header { padding: 16px; }
+.main { padding: 20px 16px; }
+.tabs { padding: 0 16px; }
+}
+
+@media (max-width: 600px) {
+.apt-grid { grid-template-columns: repeat(2, 1fr); }
+.summary-bar { grid-template-columns: repeat(2, 1fr); }
+.header-left h1 { font-size: 17px; }
+.header-right { flex-wrap: wrap; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+  <div class="header-left">
+    <h1>Rajamatha Devi <span>Towers</span></h1>
+    <p>Ongole &nbsp;·&nbsp; Maintenance Registry</p>
+  </div>
+  <div class="header-right">
+    <div class="month-selector">
+      <span>📅</span>
+      <select id="monthSelect" onchange="changeMonth()"></select>
+      <select id="yearSelect" onchange="changeMonth()"></select>
+    </div>
+    <button class="btn btn-ghost" onclick="showExpenseModal()">+ Expense</button>
+    <button class="btn btn-gold" onclick="generatePDF()">↓ PDF Report</button>
+  </div>
+</div>
+
+<!-- SUMMARY BAR -->
+
+<div class="summary-bar">
+  <div class="summary-card">
+    <div class="label">Monthly Rate</div>
+    <div class="value value-gold" id="sumRate">₹0</div>
+    <div class="sub" id="sumRateSub">per apartment</div>
+  </div>
+  <div class="summary-card">
+    <div class="label">Collected</div>
+    <div class="value value-green" id="sumCollected">₹0</div>
+    <div class="sub" id="sumCollectedSub">0 of 30 paid</div>
+  </div>
+  <div class="summary-card">
+    <div class="label">Pending</div>
+    <div class="value value-red" id="sumPending">₹0</div>
+    <div class="sub" id="sumPendingSub">0 unpaid</div>
+  </div>
+  <div class="summary-card">
+    <div class="label">Expenses</div>
+    <div class="value value-blue" id="sumExpenses">₹0</div>
+    <div class="sub" id="sumExpensesSub">this month</div>
+  </div>
+  <div class="summary-card">
+    <div class="label">Balance</div>
+    <div class="value" id="sumBalance">₹0</div>
+    <div class="sub">collected − expenses</div>
+  </div>
+</div>
+
+<!-- TABS -->
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('apartments', this)">Apartments</div>
+  <div class="tab" onclick="switchTab('expenses', this)">Expenses</div>
+  <div class="tab" onclick="switchTab('settings', this)">Settings</div>
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+  <!-- APARTMENTS TAB -->
+
+  <div class="content-area active" id="tab-apartments">
+    <div id="floorsContainer"></div>
+  </div>
+
+  <!-- EXPENSES TAB -->
+
+  <div class="content-area" id="tab-expenses">
+    <div class="expenses-container">
+      <div class="section-title">Expense Log</div>
+      <div id="expenseList" class="expense-list"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS TAB -->
+
+  <div class="content-area" id="tab-settings">
+    <div class="settings-section">
+      <div class="section-title">Configuration</div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-label">Monthly Maintenance Rate</div>
+          <div class="settings-sub">Amount expected from each apartment per month</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="color:var(--text3);font-family:var(--mono)">₹</span>
+          <input type="number" id="rateInput" class="form-input" style="width:120px" placeholder="2000" oninput="updateRate()">
+        </div>
+      </div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-label">Building Name</div>
+          <div class="settings-sub">Rajamatha Devi Towers, Ongole</div>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-label">Total Apartments</div>
+          <div class="settings-sub">5 Floors × 6 Apartments = 30 Units</div>
+        </div>
+        <span style="font-family:var(--mono);font-size:20px;color:var(--accent)">30</span>
+      </div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-label">Clear All Data</div>
+          <div class="settings-sub">Removes all payment and expense records</div>
+        </div>
+        <button class="btn btn-danger" onclick="clearAllData()">Clear Data</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Record Payment <span id="modalAptId"></span></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Status</label>
+      <select class="form-select" id="payStatus" onchange="togglePaidFields()">
+        <option value="paid">Paid</option>
+        <option value="unpaid">Unpaid / Pending</option>
+      </select>
+    </div>
+    <div id="paidFields">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Amount (₹)</label>
+          <input type="number" class="form-input" id="payAmount" placeholder="2000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Payment Mode</label>
+          <select class="form-select" id="payMode">
+            <option value="cash">Cash</option>
+            <option value="online">Online / UPI</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date of Payment</label>
+        <input type="date" class="form-input" id="payDate">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes (optional)</label>
+        <input type="text" class="form-input" id="payNotes" placeholder="e.g. UPI ref 12345">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="savePayment()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXPENSE MODAL -->
+
+<div class="modal-overlay" id="expenseModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Expense</div>
+      <button class="modal-close" onclick="closeExpenseModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <input type="text" class="form-input" id="expDesc" placeholder="e.g. Lift maintenance, cleaning...">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Amount (₹)</label>
+        <input type="number" class="form-input" id="expAmount" placeholder="500">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select" id="expCategory">
+          <option value="Maintenance">Maintenance</option>
+          <option value="Cleaning">Cleaning</option>
+          <option value="Electricity">Electricity</option>
+          <option value="Security">Security</option>
+          <option value="Plumbing">Plumbing</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-input" id="expDate">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeExpenseModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="saveExpense()">Add Expense</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+
+<div class="notification" id="notification">
+  <span class="notif-dot">✓</span>
+  <span id="notifMsg">Saved successfully</span>
+</div>
+
+<script>
+// ─── CONSTANTS ───────────────────────────────────────────────────────────────
+const FLOORS = [
+  { label: 'Ground Floor', prefix: 'G' },
+  { label: 'First Floor', prefix: 'F' },
+  { label: 'Second Floor', prefix: 'S' },
+  { label: 'Third Floor', prefix: 'T' },
+  { label: 'Fourth Floor', prefix: 'U' },
+];
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const EMOJIS = { Maintenance:'🔧', Cleaning:'🧹', Electricity:'⚡', Security:'🔒', Plumbing:'🚿', Other:'📦' };
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let currentApt = null;
+let selectedMonth, selectedYear;
+
+function getKey(month, year) { return `${year}-${String(month+1).padStart(2,'0')}`; }
+function getPayments(month, year) {
+  const data = localStorage.getItem(`rdt_payments_${getKey(month, year)}`);
+  return data ? JSON.parse(data) : {};
+}
+function savePayments(month, year, payments) {
+  localStorage.setItem(`rdt_payments_${getKey(month, year)}`, JSON.stringify(payments));
+}
+function getExpenses(month, year) {
+  const data = localStorage.getItem(`rdt_expenses_${getKey(month, year)}`);
+  return data ? JSON.parse(data) : [];
+}
+function saveExpenses(month, year, expenses) {
+  localStorage.setItem(`rdt_expenses_${getKey(month, year)}`, JSON.stringify(expenses));
+}
+function getRate() { return parseInt(localStorage.getItem('rdt_rate') || '2000'); }
+function setRate(r) { localStorage.setItem('rdt_rate', r); }
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+window.onload = () => {
+  const now = new Date();
+  selectedMonth = now.getMonth();
+  selectedYear = now.getFullYear();
+
+  // Populate month/year selectors
+  const ms = document.getElementById('monthSelect');
+  MONTHS.forEach((m,i) => {
+    const opt = document.createElement('option');
+    opt.value = i; opt.textContent = m;
+    if(i === selectedMonth) opt.selected = true;
+    ms.appendChild(opt);
+  });
+  const ys = document.getElementById('yearSelect');
+  for(let y = now.getFullYear()-2; y <= now.getFullYear()+1; y++) {
+    const opt = document.createElement('option');
+    opt.value = y; opt.textContent = y;
+    if(y === selectedYear) opt.selected = true;
+    ys.appendChild(opt);
+  }
+
+  document.getElementById('rateInput').value = getRate();
+  document.getElementById('payDate').value = now.toISOString().split('T')[0];
+  document.getElementById('expDate').value = now.toISOString().split('T')[0];
+
+  render();
+};
+
+function changeMonth() {
+  selectedMonth = parseInt(document.getElementById('monthSelect').value);
+  selectedYear = parseInt(document.getElementById('yearSelect').value);
+  render();
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function render() {
+  renderFloors();
+  renderExpenses();
+  updateSummary();
+}
+
+function renderFloors() {
+  const container = document.getElementById('floorsContainer');
+  const payments = getPayments(selectedMonth, selectedYear);
+  const rate = getRate();
+  container.innerHTML = '';
+
+  FLOORS.forEach(floor => {
+    const apts = [1,2,3,4,5,6].map(n => `${floor.prefix}${n}`);
+    const paidCount = apts.filter(id => payments[id]?.status === 'paid').length;
+
+    const section = document.createElement('div');
+    section.className = 'floor-section';
+    section.innerHTML = `
+      <div class="floor-header">
+        <div class="floor-label">${floor.label}</div>
+        <div class="floor-line"></div>
+        <div class="floor-stats">${paidCount}/6 paid</div>
+      </div>
+      <div class="apt-grid">
+        ${apts.map(id => {
+          const p = payments[id];
+          const isPaid = p?.status === 'paid';
+          const statusClass = isPaid ? 'paid' : 'unpaid';
+          const amtDisplay = isPaid ? `₹${p.amount.toLocaleString('en-IN')}` : `₹${rate.toLocaleString('en-IN')} due`;
+          const modeTag = isPaid
+            ? `<span class="apt-mode mode-${p.mode}">${p.mode}</span>`
+            : `<span class="apt-mode mode-unpaid">unpaid</span>`;
+          const dateTag = isPaid
+            ? `<span class="apt-date">${formatDate(p.date)}</span>`
+            : '';
+          return `
+            <div class="apt-card ${statusClass}" onclick="openModal('${id}')">
+              <div class="apt-id">${id}</div>
+              <div class="apt-amount ${statusClass}">${amtDisplay}</div>
+              <div class="apt-meta">${modeTag}${dateTag}</div>
+              ${p?.notes ? `<div class="apt-date" style="margin-top:4px;color:var(--text3)">${p.notes}</div>` : ''}
+            </div>`;
+        }).join('')}
+      </div>`;
+    container.appendChild(section);
+  });
+}
+
+function renderExpenses() {
+  const expenses = getExpenses(selectedMonth, selectedYear);
+  const list = document.getElementById('expenseList');
+  if (!expenses.length) {
+    list.innerHTML = '<div class="empty">No expenses recorded for this month</div>';
+    return;
+  }
+  list.innerHTML = expenses.map((e, i) => `
+    <div class="expense-item">
+      <div class="expense-icon">${EMOJIS[e.category] || '📦'}</div>
+      <div class="expense-info">
+        <div class="expense-desc">${e.desc}</div>
+        <div class="expense-meta">${e.category} &nbsp;·&nbsp; ${formatDate(e.date)}</div>
+      </div>
+      <div class="expense-amount">−₹${parseInt(e.amount).toLocaleString('en-IN')}</div>
+      <button class="expense-delete" onclick="deleteExpense(${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function updateSummary() {
+  const payments = getPayments(selectedMonth, selectedYear);
+  const expenses = getExpenses(selectedMonth, selectedYear);
+  const rate = getRate();
+
+  const allApts = FLOORS.flatMap(f => [1,2,3,4,5,6].map(n => `${f.prefix}${n}`));
+  const paidApts = allApts.filter(id => payments[id]?.status === 'paid');
+  const collected = paidApts.reduce((s, id) => s + (payments[id]?.amount || 0), 0);
+  const pending = (allApts.length - paidApts.length) * rate;
+  const totalExpenses = expenses.reduce((s, e) => s + parseInt(e.amount), 0);
+  const balance = collected - totalExpenses;
+
+  document.getElementById('sumRate').textContent = `₹${rate.toLocaleString('en-IN')}`;
+  document.getElementById('sumCollected').textContent = `₹${collected.toLocaleString('en-IN')}`;
+  document.getElementById('sumCollectedSub').textContent = `${paidApts.length} of 30 paid`;
+  document.getElementById('sumPending').textContent = `₹${pending.toLocaleString('en-IN')}`;
+  document.getElementById('sumPendingSub').textContent = `${allApts.length - paidApts.length} unpaid`;
+  document.getElementById('sumExpenses').textContent = `₹${totalExpenses.toLocaleString('en-IN')}`;
+  document.getElementById('sumExpensesSub').textContent = `${expenses.length} item${expenses.length !== 1 ? 's' : ''} this month`;
+  document.getElementById('sumBalance').textContent = `₹${balance.toLocaleString('en-IN')}`;
+  document.getElementById('sumBalance').style.color = balance >= 0 ? 'var(--green)' : 'var(--red)';
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+}
+
+function notify(msg) {
+  const el = document.getElementById('notification');
+  document.getElementById('notifMsg').textContent = msg;
+  el.classList.add('show', 'success');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ─── TABS ─────────────────────────────────────────────────────────────────────
+function switchTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.content-area').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// ─── PAYMENT MODAL ────────────────────────────────────────────────────────────
+function openModal(aptId) {
+  currentApt = aptId;
+  document.getElementById('modalAptId').textContent = aptId;
+  const payments = getPayments(selectedMonth, selectedYear);
+  const p = payments[aptId];
+  if (p) {
+    document.getElementById('payStatus').value = p.status;
+    document.getElementById('payAmount').value = p.amount || getRate();
+    document.getElementById('payMode').value = p.mode || 'cash';
+    document.getElementById('payDate').value = p.date || new Date().toISOString().split('T')[0];
+    document.getElementById('payNotes').value = p.notes || '';
+  } else {
+    document.getElementById('payStatus').value = 'unpaid';
+    document.getElementById('payAmount').value = getRate();
+    document.getElementById('payMode').value = 'cash';
+    document.getElementById('payDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('payNotes').value = '';
+  }
+  togglePaidFields();
+  document.getElementById('paymentModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('paymentModal').classList.remove('open');
+}
+
+function togglePaidFields() {
+  const status = document.getElementById('payStatus').value;
+  document.getElementById('paidFields').style.display = status === 'paid' ? 'block' : 'none';
+}
+
+function savePayment() {
+  const status = document.getElementById('payStatus').value;
+  const payments = getPayments(selectedMonth, selectedYear);
+  if (status === 'paid') {
+    const amount = parseInt(document.getElementById('payAmount').value) || getRate();
+    const mode = document.getElementById('payMode').value;
+    const date = document.getElementById('payDate').value;
+    const notes = document.getElementById('payNotes').value.trim();
+    payments[currentApt] = { status: 'paid', amount, mode, date, notes };
+  } else {
+    delete payments[currentApt];
+  }
+  savePayments(selectedMonth, selectedYear, payments);
+  closeModal();
+  render();
+  notify(`${currentApt} — ${status === 'paid' ? 'Payment recorded' : 'Marked as unpaid'}`);
+}
+
+// ─── EXPENSE MODAL ────────────────────────────────────────────────────────────
+function showExpenseModal() {
+  document.getElementById('expDesc').value = '';
+  document.getElementById('expAmount').value = '';
+  document.getElementById('expDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('expenseModal').classList.add('open');
+}
+
+function closeExpenseModal() {
+  document.getElementById('expenseModal').classList.remove('open');
+}
+
+function saveExpense() {
+  const desc = document.getElementById('expDesc').value.trim();
+  const amount = parseInt(document.getElementById('expAmount').value);
+  const date = document.getElementById('expDate').value;
+  const category = document.getElementById('expCategory').value;
+  if (!desc || !amount) { alert('Please fill description and amount.'); return; }
+  const expenses = getExpenses(selectedMonth, selectedYear);
+  expenses.push({ desc, amount, date, category });
+  saveExpenses(selectedMonth, selectedYear, expenses);
+  closeExpenseModal();
+  render();
+  notify('Expense added successfully');
+}
+
+function deleteExpense(index) {
+  const expenses = getExpenses(selectedMonth, selectedYear);
+  expenses.splice(index, 1);
+  saveExpenses(selectedMonth, selectedYear, expenses);
+  render();
+  notify('Expense removed');
+}
+
+// ─── SETTINGS ─────────────────────────────────────────────────────────────────
+function updateRate() {
+  const val = parseInt(document.getElementById('rateInput').value);
+  if (val > 0) { setRate(val); updateSummary(); }
+}
+
+function clearAllData() {
+  if (!confirm('Clear ALL payment and expense data? This cannot be undone.')) return;
+  Object.keys(localStorage).filter(k => k.startsWith('rdt_')).forEach(k => localStorage.removeItem(k));
+  document.getElementById('rateInput').value = 2000;
+  render();
+  notify('All data cleared');
+}
+
+// ─── PDF GENERATION ──────────────────────────────────────────────────────────
+function generatePDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const payments = getPayments(selectedMonth, selectedYear);
+  const expenses = getExpenses(selectedMonth, selectedYear);
+  const rate = getRate();
+  const monthLabel = `${MONTHS[selectedMonth]} ${selectedYear}`;
+
+  const allApts = FLOORS.flatMap(f => [1,2,3,4,5,6].map(n => `${f.prefix}${n}`));
+  const paidApts = allApts.filter(id => payments[id]?.status === 'paid');
+  const unpaidApts = allApts.filter(id => !payments[id] || payments[id].status !== 'paid');
+  const collected = paidApts.reduce((s, id) => s + (payments[id]?.amount || 0), 0);
+  const totalExpenses = expenses.reduce((s, e) => s + parseInt(e.amount), 0);
+  const balance = collected - totalExpenses;
+
+  const W = 210, M = 18;
+  let y = 0;
+
+  // ── Dark header band ──
+  doc.setFillColor(10, 10, 11);
+  doc.rect(0, 0, W, 48, 'F');
+
+  // Gold accent line
+  doc.setFillColor(201, 168, 76);
+  doc.rect(0, 46, W, 2, 'F');
+
+  doc.setTextColor(201, 168, 76);
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'normal');
+  doc.text('MAINTENANCE REGISTRY', M, 16);
+
+  doc.setTextColor(232, 230, 224);
+  doc.setFontSize(20);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Rajamatha Devi Towers', M, 27);
+
+  doc.setTextColor(150, 148, 140);
+  doc.setFontSize(9);
+  doc.setFont('helvetica', 'normal');
+  doc.text(`Ongole   ·   ${monthLabel}   ·   Generated ${new Date().toLocaleDateString('en-IN')}`, M, 36);
+
+  y = 60;
+
+  // ── Summary boxes ──
+  const boxes = [
+    { label: 'Collected', value: `Rs.${collected.toLocaleString('en-IN')}`, color: [76, 175, 122] },
+    { label: 'Pending', value: `Rs.${(unpaidApts.length * rate).toLocaleString('en-IN')}`, color: [196, 79, 79] },
+    { label: 'Expenses', value: `Rs.${totalExpenses.toLocaleString('en-IN')}`, color: [91, 143, 212] },
+    { label: 'Balance', value: `Rs.${balance.toLocaleString('en-IN')}`, color: balance >= 0 ? [76,175,122] : [196,79,79] },
+  ];
+
+  const bw = (W - 2*M - 9) / 4;
+  boxes.forEach((b, i) => {
+    const bx = M + i * (bw + 3);
+    doc.setFillColor(24, 24, 28);
+    doc.roundedRect(bx, y, bw, 22, 2, 2, 'F');
+    doc.setDrawColor(...b.color, 60);
+    doc.roundedRect(bx, y, bw, 22, 2, 2, 'S');
+    doc.setFillColor(...b.color);
+    doc.rect(bx, y, bw, 1.5, 'F');
+    doc.setTextColor(120, 118, 115);
+    doc.setFontSize(6.5);
+    doc.setFont('helvetica', 'normal');
+    doc.text(b.label.toUpperCase(), bx + bw/2, y + 8, { align: 'center' });
+    doc.setTextColor(...b.color);
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'bold');
+    doc.text(b.value, bx + bw/2, y + 17, { align: 'center' });
+  });
+
+  y += 32;
+
+  // ── PAYMENTS SECTION ──
+  function sectionHeader(title) {
+    doc.setFillColor(17, 17, 19);
+    doc.rect(M, y, W - 2*M, 8, 'F');
+    doc.setFillColor(201, 168, 76);
+    doc.rect(M, y, 2.5, 8, 'F');
+    doc.setTextColor(201, 168, 76);
+    doc.setFontSize(7.5);
+    doc.setFont('helvetica', 'bold');
+    doc.text(title.toUpperCase(), M + 6, y + 5.5);
+    y += 12;
+  }
+
+  function tableRow(cols, widths, isHeader, isAlt) {
+    const rowH = 7;
+    if (isHeader) {
+      doc.setFillColor(24, 24, 28);
+      doc.rect(M, y, W - 2*M, rowH, 'F');
+    } else if (isAlt) {
+      doc.setFillColor(14, 14, 16);
+      doc.rect(M, y, W - 2*M, rowH, 'F');
+    }
+    let x = M + 2;
+    cols.forEach((col, i) => {
+      if (isHeader) {
+        doc.setTextColor(100, 98, 95);
+        doc.setFontSize(6);
+        doc.setFont('helvetica', 'normal');
+      } else {
+        doc.setTextColor(200, 198, 192);
+        doc.setFontSize(7.5);
+        doc.setFont('helvetica', 'normal');
+      }
+      doc.text(String(col), x, y + 4.8);
+      x += widths[i];
+    });
+    // bottom border
+    doc.setDrawColor(35, 35, 40);
+    doc.line(M, y + rowH, W - M, y + rowH);
+    y += rowH;
+  }
+
+  // ─ Paid table ─
+  if (paidApts.length > 0) {
+    sectionHeader(`Paid Apartments (${paidApts.length})`);
+    tableRow(['APARTMENT', 'AMOUNT', 'MODE', 'DATE', 'NOTES'], [22, 36, 30, 30, 50], true);
+    paidApts.forEach((id, i) => {
+      const p = payments[id];
+      if (y > 265) { doc.addPage(); y = 20; }
+      tableRow([
+        id,
+        `Rs.${p.amount.toLocaleString('en-IN')}`,
+        (p.mode || '').toUpperCase(),
+        formatDate(p.date),
+        p.notes || '—'
+      ], [22, 36, 30, 30, 50], false, i % 2 === 1);
+    });
+    y += 6;
+  }
+
+  // ─ Unpaid table ─
+  if (unpaidApts.length > 0) {
+    if (y > 240) { doc.addPage(); y = 20; }
+    sectionHeader(`Pending Apartments (${unpaidApts.length})`);
+    tableRow(['APARTMENT', 'AMOUNT DUE', 'STATUS'], [22, 50, 50], true);
+    unpaidApts.forEach((id, i) => {
+      if (y > 265) { doc.addPage(); y = 20; }
+      tableRow([id, `Rs.${rate.toLocaleString('en-IN')}`, 'UNPAID'], [22, 50, 50], false, i % 2 === 1);
+    });
+    y += 6;
+  }
+
+  // ─ Expenses ─
+  if (expenses.length > 0) {
+    if (y > 240) { doc.addPage(); y = 20; }
+    sectionHeader(`Expenses (${expenses.length})`);
+    tableRow(['DATE', 'CATEGORY', 'DESCRIPTION', 'AMOUNT'], [28, 32, 80, 30], true);
+    expenses.forEach((e, i) => {
+      if (y > 265) { doc.addPage(); y = 20; }
+      tableRow([
+        formatDate(e.date),
+        e.category,
+        e.desc,
+        `Rs.${parseInt(e.amount).toLocaleString('en-IN')}`
+      ], [28, 32, 80, 30], false, i % 2 === 1);
+    });
+    y += 6;
+  }
+
+  // ─ Balance summary ─
+  if (y > 245) { doc.addPage(); y = 20; }
+  doc.setFillColor(17, 17, 19);
+  doc.roundedRect(M, y, W - 2*M, 26, 2, 2, 'F');
+  doc.setFillColor(201, 168, 76);
+  doc.roundedRect(M, y, W - 2*M, 26, 2, 2, 'S');
+
+  doc.setTextColor(150, 148, 140);
+  doc.setFontSize(7);
+  doc.setFont('helvetica', 'normal');
+  const col1 = M + 10, col2 = M + 65, col3 = M + 120;
+  doc.text('TOTAL COLLECTED', col1, y + 9);
+  doc.text('TOTAL EXPENSES', col2, y + 9);
+  doc.text('NET BALANCE', col3, y + 9);
+
+  doc.setFontSize(12);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(76, 175, 122);
+  doc.text(`Rs.${collected.toLocaleString('en-IN')}`, col1, y + 19);
+  doc.setTextColor(196, 79, 79);
+  doc.text(`Rs.${totalExpenses.toLocaleString('en-IN')}`, col2, y + 19);
+  doc.setTextColor(balance >= 0 ? 76 : 196, balance >= 0 ? 175 : 79, balance >= 0 ? 122 : 79);
+  doc.text(`Rs.${balance.toLocaleString('en-IN')}`, col3, y + 19);
+
+  // Footer
+  const totalPages = doc.internal.getNumberOfPages();
+  for(let pg = 1; pg <= totalPages; pg++) {
+    doc.setPage(pg);
+    doc.setDrawColor(35, 35, 40);
+    doc.line(M, 287, W - M, 287);
+    doc.setTextColor(80, 78, 75);
+    doc.setFontSize(6.5);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Rajamatha Devi Towers — Confidential', M, 291);
+    doc.text(`Page ${pg} of ${totalPages}`, W - M, 291, { align: 'right' });
+  }
+
+  doc.save(`RDT_Maintenance_${MONTHS[selectedMonth]}_${selectedYear}.pdf`);
+  notify('PDF report downloaded');
+}
+
+// Close modal on overlay click
+document.getElementById('paymentModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.getElementById('expenseModal').addEventListener('click', function(e) {
+  if (e.target === this) closeExpenseModal();
+});
+</script>
+
+</body>
+</html>
